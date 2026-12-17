@@ -1,0 +1,32 @@
+{
+  "name": "juba-pro-web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src eslint.config.mjs postcss.config.mjs",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5",
+    "@react-three/drei": "^10",
+    "@react-three/fiber": "^9",
+    "gsap": "^3",
+    "next": "^16",
+    "react": "^19.2",
+    "react-dom": "^19.2",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.180.0",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "tailwindcss": "^4",
+    "typescript": "^5.9"
+  }
+}

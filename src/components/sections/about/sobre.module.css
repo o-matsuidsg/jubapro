@@ -1,0 +1,188 @@
+.hero {
+  overflow: clip;
+}
+
+.hero .label {
+  color: var(--color-brand);
+}
+
+.label {
+  font-size: clamp(.8rem, 1.2cqw, 1.1rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .36em;
+  margin-bottom: 2cqw;
+}
+
+.intro {
+  margin: 0 var(--gutter);
+  padding: 17cqw 0 10cqw;
+}
+
+.intro h2 {
+  margin: 0;
+  font-size: 5.6cqw;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  font-weight: 780;
+}
+
+.intro em {
+  font-size: inherit;
+}
+
+.intro p:last-child, .purpose > p, .closing p {
+  font-size: clamp(1rem, 1.52cqw, 1.375rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.intro p:last-child {
+  margin-top: 2.4cqw;
+  max-width: 44cqw;
+}
+
+.art {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 40%;
+  pointer-events: none;
+}
+
+.art > img:first-child { width: 100%; }
+
+.dog {
+  position: absolute;
+  width: 120%;
+  max-width: none;
+  bottom: 4%;
+  left: -16%;
+  filter: drop-shadow(0 1cqw 1.2cqw rgb(22 22 26 / 14%));
+}
+
+.editorial > section {
+  margin-inline: var(--gutter);
+  padding-block: 8cqw;
+}
+
+.purpose {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 5cqw;
+  align-items: center;
+}
+
+.purpose .label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.purpose .label::before {
+  content: "";
+  width: 3em;
+  height: .22em;
+  background: var(--color-brand);
+}
+
+.purpose h2 {
+  font-size: 4cqw;
+  line-height: 1.23;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.purpose mark {
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
+.principles h2 { margin: 0 0 3.5cqw; }
+
+.principles ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.principles li {
+  background: var(--color-panel);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: clamp(1.25rem, 2cqw, var(--radius-card));
+  padding: 3cqw;
+}
+
+.principles img {
+  width: clamp(3.25rem, 5cqw, 4.5rem);
+  background: var(--color-ink);
+  border-radius: 50%;
+  padding: .9em;
+}
+
+.principles h3 {
+  font-weight: 750;
+  font-size: max(1.25rem, 2.25cqw);
+  letter-spacing: -.045em;
+  margin: 2.75cqw 0 .6em;
+  line-height: 1.1;
+}
+
+.principles p {
+  font-size: max(1rem, 1.32cqw);
+  line-height: 1.55;
+}
+
+.closing {
+  text-align: center;
+  padding: min(8vw, 115px) var(--gutter);
+}
+
+.closing > img {
+  margin: auto;
+  width: max(3rem, 5cqw);
+}
+
+.closing h2 {
+  margin: 2cqw auto;
+  max-width: 17ch;
+  text-wrap: balance;
+  font-size: 5cqw;
+}
+
+.closing p { max-width: 50ch; margin: auto; }
+.closing .whatsapp {
+  margin: 3cqw auto 0;
+  max-width: 100%;
+  padding: .55em 1.55em .55em 1em;
+  font-size: clamp(.9375rem, 1.45cqw, 1.375rem);
+  line-height: 1.25;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+.whatsapp img { width: 2.1em; flex: none; }
+.whatsapp:disabled { opacity: .78; }
+
+@media (max-width: 950px) {
+  .purpose { grid-template-columns: 1fr 1fr; gap: 3cqw; }
+  .purpose h2 { font-size: 5cqw; }
+  .principles li { padding: 2.4cqw; }
+}
+
+@media (max-width: 700px) {
+  .hero { padding-top: 1.5rem; }
+  .intro { padding: 13cqw 0 0; }
+  .intro h2 { font-size: 8.9cqw; }
+  .label { margin-bottom: 1.25rem; letter-spacing: .25em; }
+  .intro p:last-child { max-width: 36rem; margin-top: 1.25rem; }
+  .art { position: relative; width: 73%; margin: 18cqw 0 0 auto; }
+  .editorial > section { padding-block: 3.5rem; }
+  .purpose, .principles ul { grid-template-columns: 1fr; gap: 1.5rem; }
+  .editorial h2, .closing h2 { font-size: 8.6cqw; }
+  .principles h2 { margin-bottom: 2rem; }
+  .principles li { padding: 1.5rem; }
+  .principles h3 { margin-top: 1.25rem; font-size: 1.5rem; }
+  .closing { padding-block: 4rem; }
+  .closing h2 { margin-block: 1.5rem; }
+  .closing .whatsapp { margin-top: 2rem; min-height: 3.25rem; }
+}
