@@ -57,7 +57,7 @@ export default function About() {
           </ul>
         </section>
       </div>
-      <section id="contato" className="dark-panel" aria-labelledby="contato-titulo">
+      <section id="contato" className={`dark-panel ${styles.contact}`} aria-labelledby="contato-titulo">
         <div className={`frame ${styles.closing}`} data-enter="sequence">
           <Image src="/images/patinha.svg" width={313} height={268} alt=""/>
           <div>
@@ -65,6 +65,11 @@ export default function About() {
             <p>Conheça uma nova maneira de organizar, gerenciar e desenvolver seu negócio.</p>
           </div>
           <WhatsAppAction/>
+        </div>
+        <div className={styles.trail} aria-hidden="true">
+          {Array.from({ length: 12 }, (_, step) => (
+            <span key={step} style={{ animationDelay: `${step * 420}ms` }}/>
+          ))}
         </div>
       </section>
     </section>

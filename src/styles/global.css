@@ -13,7 +13,7 @@
 :root { --gutter: 5.56%; --gap: clamp(1rem,2vw,2rem); }
 body { background:var(--color-paper); color:var(--color-ink); font-family:var(--font-sans); }
 a:focus-visible, button:focus-visible { outline:3px solid currentColor; outline-offset:5px }
-a[href]:hover { text-decoration:underline }
+a, button { text-decoration:none }
 [aria-disabled=true], button:disabled { cursor:not-allowed }
 .frame { width:100%; max-width:1440px; margin:auto; position:relative; container-type:inline-size; }
 .dark-panel, #sobre { color:var(--color-white); background:var(--color-ink) }
@@ -104,6 +104,7 @@ header.on-paper::before { background-color:rgb(250 245 241 / 14%) }
 header a { pointer-events:auto }
 .wordmark { position:relative; width:18% }
 .wordmark .brand { width:100% }
+.brand img { width:100%; height:auto }
 /* O mesmo SVG delimita apenas as letras brancas. O J e a patinha mantêm o ciano. */
 .wordmark::after {
   content:"";
@@ -154,7 +155,32 @@ mark { border-radius:99px; padding:0 .26em; margin-left:-.26em; background:var(-
 .wave { width:100%; height:auto }
 .puppy { position:absolute; width:55%; left:22.5%; top:2%; height:auto }
 .highlights article { position:absolute; display:grid; width:26.04%; border-radius:2.083cqw; font-size:1.11cqw; line-height:1.5; letter-spacing:-.025em }
-.highlight-face { background:white; border:.208cqw solid rgb(22 22 26 / 10%); padding:1.667cqw; border-radius:inherit }
+/* O GSAP move a face externa. A orientação da placa fica no plano interno. */
+.highlight-face { display:grid; border-radius:inherit; transform-style:preserve-3d }
+.highlight-plane {
+  background:white;
+  border:.208cqw solid rgb(22 22 26 / 10%);
+  padding:1.667cqw;
+  border-radius:inherit;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .highlights article {
+    --pitch:17deg;
+    --yaw:12deg;
+    --edge:clamp(4px, .5cqw, 7px);
+    --side:calc(-1 * var(--edge));
+  }
+  .highlights article:nth-of-type(2) { --pitch:13deg; --yaw:-9deg; --side:var(--edge) }
+  .highlights article:last-of-type { --pitch:18deg; --yaw:-16deg; --side:var(--edge) }
+  .highlight-plane {
+    transform:rotateY(var(--yaw)) rotateX(var(--pitch));
+    box-shadow:
+      calc(var(--side) * .5) calc(var(--edge) * .5) 0 white,
+      var(--side) var(--edge) 0 var(--color-paper),
+      var(--side) calc(var(--edge) + 1px) 0 rgb(22 22 26 / 10%),
+      var(--side) calc(var(--edge) * 2) calc(var(--edge) * 3) rgb(22 22 26 / 9%);
+  }
+}
 .highlight-track[data-scene]::after { content:""; display:block; height:55svh }
 .highlight-track[data-scene] .highlights { position:sticky; top:var(--stage-top, 0px) }
 .highlights article, .highlights .art { perspective:1000px }
@@ -233,7 +259,7 @@ footer a span { color:var(--color-brand); margin-left:.4em }
   .highlights .eyebrow, .highlights h2, .art { grid-column:1/-1; margin:0 }
   .art { position:relative; inset:auto; justify-self:center; width:75%; margin-bottom:8% }
   .highlights article { position:relative; inset:auto; width:100%; font-size:14px }
-  .highlight-face { padding:1rem }
+  .highlight-plane { padding:1rem }
   article h3 { flex-direction:column; align-items:start; gap:.8rem; font-size:19px }
   article img { width:44px }
   .copy p { margin-bottom:3cqw; width:36cqw }

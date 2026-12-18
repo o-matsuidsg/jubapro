@@ -151,6 +151,52 @@
 }
 
 .closing p { max-width: 50ch; margin: auto; }
+.contact { position: relative; }
+
+/* Coordenadas locais da seção. O percurso passa sob o CTA e sobe pela direita. */
+.trail {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 1440px;
+  font-size: clamp(22px, 3.2vw, 46px);
+  pointer-events: none;
+}
+
+.trail span {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  background: url("/images/pata-rastro.svg") center / contain no-repeat;
+  transform: translate(-50%, 50%) rotate(var(--angle));
+  opacity: 0;
+}
+
+.trail span:nth-child(1)  { --x: 12%; --y: .28em; --size: 1em; --angle: 75deg; }
+.trail span:nth-child(2)  { --x: 22%; --y: .12em; --size: .96em; --angle: 92deg; }
+.trail span:nth-child(3)  { --x: 31%; --y: .78em; --size: .91em; --angle: 73deg; }
+.trail span:nth-child(4)  { --x: 41%; --y: .48em; --size: .87em; --angle: 90deg; }
+.trail span:nth-child(5)  { --x: 50%; --y: 1.04em; --size: .83em; --angle: 70deg; }
+.trail span:nth-child(6)  { --x: 59%; --y: .83em; --size: .79em; --angle: 81deg; }
+.trail span:nth-child(7)  { --x: 68%; --y: min(1.23em, calc(8vw - .5em - 22px)); --size: .75em; --angle: 56deg; }
+.trail span:nth-child(8)  { --x: 78%; --y: 15%; --size: .71em; --angle: 59deg; }
+.trail span:nth-child(9)  { --x: max(81%, min(88%, 50% + 268px)); --y: 29%; --size: .67em; --angle: 22deg; }
+.trail span:nth-child(10) { --x: 91%; --y: 42%; --size: .63em; --angle: 32deg; }
+.trail span:nth-child(11) { --x: 90%; --y: 57%; --size: .59em; --angle: 9deg; }
+.trail span:nth-child(12) { --x: 94%; --y: 71%; --size: .55em; --angle: 20deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .trail span { animation: pawStep 8s ease-in-out infinite; }
+}
+
+/* 2,4 s por marca, com 420 ms entre passos e 980 ms de pausa final. */
+@keyframes pawStep {
+  0%, 30%, 100% { opacity: 0; }
+  4%, 13% { opacity: .85; }
+}
+
 .closing .whatsapp {
   margin: 3cqw auto 0;
   max-width: 100%;
@@ -184,5 +230,12 @@
   .principles h3 { margin-top: 1.25rem; font-size: 1.5rem; }
   .closing { padding-block: 4rem; }
   .closing h2 { margin-block: 1.5rem; }
+  .trail { font-size: clamp(19px, 4vw, 25px); }
+  .trail span:nth-child(7) { --x: 70%; --y: 29px; --angle: 68deg; }
+  .trail span:nth-child(8) { --x: 81%; --y: 21px; --angle: 73deg; }
+  .trail span:nth-child(9) { --x: 91%; --y: clamp(33px, 10vw - 5px, 58px); --angle: 39deg; }
+  .trail span:nth-child(10) { --x: 97.3%; --y: 20%; --angle: 16deg; }
+  .trail span:nth-child(11) { --x: 96.9%; --y: 33%; --angle: -6deg; }
+  .trail span:nth-child(12) { --x: 97.4%; --y: 44%; --angle: 9deg; }
   .closing .whatsapp { margin-top: 2rem; min-height: 3.25rem; }
 }
