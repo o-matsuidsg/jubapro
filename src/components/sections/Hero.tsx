@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Action from "@/components/ui/Action";
 
 export default function Hero() {

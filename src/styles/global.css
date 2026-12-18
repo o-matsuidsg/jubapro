@@ -110,7 +110,7 @@ header a { pointer-events:auto }
   content:"";
   position:absolute;
   inset:0;
-  mask:url("/images/logo.svg") center / contain no-repeat;
+  mask:url("../../public/images/logo.svg") center / contain no-repeat;
   clip-path:inset(0 0 0 36%);
   background:var(--color-ink);
   opacity:0;
@@ -221,7 +221,7 @@ footer a { font-size:clamp(.875rem,1.1cqw,1rem); font-weight:600 }
 footer a span { color:var(--color-brand); margin-left:.4em }
 .pricing { position:relative; isolation:isolate; display:grid; grid-template-columns:53% 47%; padding:2.1cqw 3.89cqw; border-radius:3cqw; color:white; background:var(--color-panel); text-align:left; font-size:max(14px,1.66cqw); letter-spacing:.05em; line-height:1.25 }
 .plan-paws { position:absolute; inset:0; border-radius:inherit; overflow:clip; pointer-events:none; z-index:-1 }
-.plan-paws > span { position:absolute; aspect-ratio:1; background:url("/images/pata-relevo.svg") center / contain no-repeat }
+.plan-paws > span { position:absolute; aspect-ratio:1; background:url("../../public/images/pata-relevo.svg") center / contain no-repeat }
 .plan-paws { opacity:.5 }
 .plan-paws > :first-child { width:14%; left:29%; top:-16%; transform:rotate(-26deg) }
 .plan-paws > :nth-child(2) { width:8%; left:43%; bottom:2%; transform:rotate(12deg) }

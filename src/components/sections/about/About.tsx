@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { contactConversation } from "@/lib/links";
 import styles from "./sobre.module.css";
 

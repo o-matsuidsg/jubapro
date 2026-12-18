@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import ScenePreview from "@/components/three/ScenePreview";
 
 export default function Demo() {

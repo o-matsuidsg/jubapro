@@ -2,7 +2,7 @@ import "@fontsource-variable/inter";
 import "@/styles/global.css";
 
 export const metadata = {
-  icons: { icon: "/images/patinha.svg" },
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH}/images/patinha.svg` },
   title: "Juba Pro | Gestão para pet shops, banho e tosa e hospedagem",
   description: "Conheça a Juba Pro, sistema de gestão para pet shops, banho e tosa, hotel e daycare. Veja os recursos e o plano Full Access.",
 };

@@ -1,5 +1,12 @@
 # Juba Pro
 
+## GitHub Pages
+
+O workflow `.github/workflows/pages.yml` publica a pasta `out` a cada push na `main`.
+Em Settings → Pages, mantenha a origem como GitHub Actions. Com `GITHUB_PAGES=true`,
+`npm run build` exporta o site para o caminho `/jubapro/`. O desenvolvimento local continua em `/`.
+Para ativar os links em produção, defina as variáveis públicas descritas abaixo nas variáveis do repositório e execute novamente o workflow.
+
 Website institucional em português. Requer Node 24, npm 11 e Git.
 
 ## Desenvolvimento

@@ -1,7 +1,7 @@
 "use client";
 
 import gsap from "gsap";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { useLayoutEffect, useRef } from "react";
 
 // Limites nos espaços entre as letras do SVG original (1152 × 268).
